@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo dữ liệu thuốc</title>
+</head>
+<body>
+<script>
+// 1️⃣ Khai báo các nhóm thuốc và hoạt chất cơ bản
+const groups = ["Giảm đau", "Kháng sinh", "Tim mạch", "Tiêu hóa", "Hô hấp"];
+const ingredients = ["Paracetamol", "Amoxicillin", "Ibuprofen", "Aspirin", "Metformin"];
+
+// 2️⃣ Tạo mảng chứa thuốc
+let drugs = [];
+
+// 3️⃣ Sinh 1200 thuốc tự động
+for (let i = 1; i <= 1200; i++) {
+    drugs.push({
+        name: "Drug " + i,                      // Tên thuốc: Drug 1, Drug 2...
+        group: groups[i % groups.length],       // Chọn nhóm luân phiên
+        ingredient: ingredients[i % ingredients.length], // Hoạt chất luân phiên
+        effect: "Tác dụng điều trị theo nhóm dược lý",    // Mô tả tác dụng
+        indication: "Chỉ định phổ biến trong lâm sàng",   // Chỉ định
+        contra: "Chống chỉ định cần lưu ý"                 // Chống chỉ định
+    });
+}
+
+// 4️⃣ Tạo file JSON
+const blob = new Blob([JSON.stringify(drugs, null, 2)], { type: "application/json" });
+
+// 5️⃣ Tạo link download và click tự động
+const link = document.createElement("a");
+link.href = URL.createObjectURL(blob);
+link.download = "drugs.json";
+link.click();
+
+console.log("Đã tạo xong drugs.json với 1200 thuốc!");
+</script>
+</body>
+</html>

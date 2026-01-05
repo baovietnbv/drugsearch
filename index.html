@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>DrugSearch Pro | Tra cứu thuốc</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">💊 DrugSearch Pro</div>
+    <div class="sub">Sinh viên Dược – ĐH Nguyễn Tất Thành</div>
+</nav>
+
+<section class="hero">
+    <h1>Hệ thống tra cứu thuốc thông minh</h1>
+    <p>Ứng dụng năng lực số & tài nguyên giáo dục mở trong Dược học</p>
+</section>
+
+<section class="search-area">
+    <input type="text" id="searchInput" placeholder="🔍 Tìm theo tên thuốc hoặc hoạt chất">
+    <select id="groupFilter">
+        <option value="">📂 Tất cả nhóm thuốc</option>
+        <option value="Giảm đau">Giảm đau</option>
+        <option value="Kháng sinh">Kháng sinh</option>
+        <option value="Tim mạch">Tim mạch</option>
+        <option value="Tiêu hóa">Tiêu hóa</option>
+        <option value="Hô hấp">Hô hấp</option>
+    </select>
+</section>
+
+<main id="drugList" class="grid"></main>
+
+<footer>
+    <p>⚠️ Website mang tính học thuật – Không thay thế tư vấn y tế</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
